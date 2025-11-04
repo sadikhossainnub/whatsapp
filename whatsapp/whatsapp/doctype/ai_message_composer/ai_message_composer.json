@@ -1,0 +1,161 @@
+{
+ "actions": [],
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "recipient_section",
+  "phone_number",
+  "recipient_name",
+  "column_break_1",
+  "reference_doctype",
+  "reference_name",
+  "context_section",
+  "message_context",
+  "tone",
+  "column_break_2",
+  "custom_prompt",
+  "ai_section",
+  "generate_suggestions",
+  "suggestions",
+  "column_break_3",
+  "selected_message",
+  "send_section",
+  "device",
+  "send_message"
+ ],
+ "fields": [
+  {
+   "fieldname": "recipient_section",
+   "fieldtype": "Section Break",
+   "label": "Recipient Details"
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Data",
+   "label": "Phone Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "recipient_name",
+   "fieldtype": "Data",
+   "label": "Recipient Name"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Reference DocType",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Reference Document",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "context_section",
+   "fieldtype": "Section Break",
+   "label": "Message Context"
+  },
+  {
+   "fieldname": "message_context",
+   "fieldtype": "Select",
+   "label": "Message Context",
+   "options": "Sales Order Confirmation\nPurchase Order Approval\nPayment Reminder\nSupport Ticket Update\nGeneral Communication\nCustom"
+  },
+  {
+   "fieldname": "tone",
+   "fieldtype": "Select",
+   "label": "Tone",
+   "options": "formal\nfriendly\nurgent",
+   "default": "friendly"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custom_prompt",
+   "fieldtype": "Text",
+   "label": "Custom Prompt"
+  },
+  {
+   "fieldname": "ai_section",
+   "fieldtype": "Section Break",
+   "label": "AI Suggestions"
+  },
+  {
+   "fieldname": "generate_suggestions",
+   "fieldtype": "Button",
+   "label": "Generate AI Suggestions"
+  },
+  {
+   "fieldname": "suggestions",
+   "fieldtype": "Long Text",
+   "label": "AI Suggestions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "selected_message",
+   "fieldtype": "Long Text",
+   "label": "Selected/Edited Message"
+  },
+  {
+   "fieldname": "send_section",
+   "fieldtype": "Section Break",
+   "label": "Send Message"
+  },
+  {
+   "fieldname": "device",
+   "fieldtype": "Link",
+   "label": "WhatsApp Device",
+   "options": "WhatsApp Device"
+  },
+  {
+   "fieldname": "send_message",
+   "fieldtype": "Button",
+   "label": "Send Message"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WhatsApp",
+ "name": "AI Message Composer",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "WhatsApp User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

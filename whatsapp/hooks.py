@@ -43,7 +43,11 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+
+doctype_js = {
+	"WhatsApp Device": "public/js/whatsapp_device.js",
+	"AI Message Composer": "public/js/ai_message_composer.js"
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -83,7 +87,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "whatsapp.install.before_install"
-# after_install = "whatsapp.install.after_install"
+after_install = "whatsapp.fixtures.after_install"
 
 # Uninstallation
 # ------------
@@ -137,34 +141,30 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Sales Order": {
+		"on_submit": "whatsapp.notifications.send_sales_order_notification"
+	},
+	"Purchase Order": {
+		"on_submit": "whatsapp.notifications.send_purchase_order_notification"
+	},
+	"Sales Invoice": {
+		"before_save": "whatsapp.notifications.send_payment_reminder"
+	}
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"whatsapp.tasks.all"
-# 	],
-# 	"daily": [
-# 		"whatsapp.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"whatsapp.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"whatsapp.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"whatsapp.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"daily": [
+		"whatsapp.tasks.send_payment_reminders",
+		"whatsapp.tasks.cleanup_old_logs"
+	],
+	"hourly": [
+		"whatsapp.tasks.check_device_status"
+	]
+}
 
 # Testing
 # -------
